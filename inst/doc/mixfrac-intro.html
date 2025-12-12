@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Sukanta Dash" />
+
+<meta name="date" content="2025-12-08" />
+
+<title>Introduction to MixFrac: Mixed-Level and Regular Fractional Factorial Designs</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Introduction to MixFrac: Mixed-Level and
+Regular Fractional Factorial Designs</h1>
+<h4 class="author">Sukanta Dash</h4>
+<h4 class="date">2025-12-08</h4>
+
+
+
+<p><strong>Overview</strong></p>
+<p>MixFrac provides tools for constructing mixed-level and regular
+fractional factorial designs, computing alias structures, and generating
+deterministic trend-free run orders.</p>
+<p>The package is based on four key methodological sources:</p>
+<p>Guo, Simpson &amp; Pignatiello (2007) – mixed-level design efficiency
+(J2 + H^)</p>
+<p>Pantoja-Pacheco et al. (2021) – NONBPA fractionation when levels
+differ</p>
+<p>Ríos-Lira et al. (2021) – alias structures via model matrix
+correlations</p>
+<p>Coster (1993) – trend-free run orders</p>
+<p>This vignette demonstrates the main workflow.</p>
+<p>Installation</p>
+<p>To install the development version:</p>
+<div id="install.packagesdevtools" class="section level1">
+<h1>install.packages(“devtools”)</h1>
+</div>
+<div id="install-from-local-source-if-you-downloaded-or-created-the-package" class="section level1">
+<h1>Install from local source (if you downloaded or created the
+package)</h1>
+<p>devtools::install(“MixFrac”)</p>
+<p><strong>1. Mixed-Level Fractional Factorial Designs</strong></p>
+<p>Consider a 2 × 3 × 4 design requiring 12 runs.</p>
+<p>Writing</p>
+<p>library(MixFrac)</p>
+<p>res &lt;- generate_ff( c(2,3,4), # number of levels per factor n_runs
+= 12, # required number of runs tf = FALSE, parts = c(1,2), verbose =
+TRUE )</p>
+<p>The output provides:</p>
+<p>The fractional design</p>
+<p>Balance summary (per factor)</p>
+<p>J2 and H^ metrics</p>
+<p>GBM (general balance metrics)</p>
+<p>Alias chains</p>
+<p>Strong confounding summary</p>
+<p><strong>2. Automatic Regular Fraction Detection (s^(k-p)
+Designs)</strong></p>
+<p>When all factors have the same number of levels s, the package
+attempts to find a regular fraction s^(k-p).</p>
+<p>Example: three 2-level factors and 4 runs → candidate 2^(3-1):</p>
+<p>Writing</p>
+<p>res_reg &lt;- generate_ff( c(2,2,2), n_runs = 4, tf = FALSE, parts =
+c(1,2), verbose = TRUE )</p>
+<p>If a valid generator structure exists, MixFrac builds the canonical
+regular design.</p>
+<p><strong>3. Alias Structures</strong></p>
+<p>Alias structures are computed using correlation among model matrix
+columns (main effects + interactions).</p>
+<p>Writing extract alias chains</p>
+<p>res$alias_chains</p>
+<p>Example of printed output:</p>
+<p>[A] = A [B] = B + 0.956 A:B [C] = C + 0.984 A:C [B:C] = B:C + 0.998
+A:B:C</p>
+<p>You may also extract the strong confounding pairs:</p>
+<p>Writing</p>
+<p>res$alias_summary</p>
+<p><strong>4. Trend-Free Run Orders (Coster 1993)</strong></p>
+<p>When tf = TRUE, the function computes a deterministic run order that
+is orthogonal to polynomial time trends (degree 1 by default).</p>
+<p>Writing</p>
+<p>res_tf &lt;- generate_ff( c(2,3,4), 12, tf = TRUE, parts = 3, verbose
+= TRUE )</p>
+<p>The result contains:</p>
+<p>res_tf<span class="math inline">\(trend_free_result\)</span>order
+res_tf<span class="math inline">\(trend_free_result\)</span>design_reordered
+res_tf<span class="math inline">\(trend_free_result\)</span>objective</p>
+<p><strong>5. Silent Execution (Programmatic Use)</strong></p>
+<p>To use MixFrac programmatically without printing:</p>
+<p>Writing</p>
+<p>silent &lt;- generate_ff( c(2,3,4), 12, tf = TRUE, parts = c(), #
+&lt;- print nothing verbose = FALSE # silent mode )</p>
+<p>The object silent contains all results:</p>
+<p>Writing</p>
+<p>names(silent)</p>
+<p><strong>Conclusion</strong></p>
+<p>MixFrac provides a unified workflow for:</p>
+<p>Mixed-level fractional factorial construction</p>
+<p>Automatic generation of regular designs when applicable</p>
+<p>Confounding and alias analysis</p>
+<p>Run orders that remove trend contamination</p>
+<p>Its flexible interface allows both exploratory use and integration
+into automated DoE pipelines.</p>
+<p><strong>References</strong></p>
+<p>Guo, Y., Simpson, J. R., &amp; Pignatiello, J. J. (2007).
+Construction of Efficient Mixed-Level Fractional Factorial Designs.
+Journal of Quality Technology, 39(3), 241–257. <a href="https://doi.org/10.1080/00224065.2007.11917691" class="uri">https://doi.org/10.1080/00224065.2007.11917691</a></p>
+<p>Pantoja-Pacheco, Y. V. et al. (2021). One Note for Fractionation and
+Increase for Mixed-Level Designs When the Levels Are Not Multiple.
+Mathematics, 9(13), 1455. <a href="https://doi.org/10.3390/math9131455" class="uri">https://doi.org/10.3390/math9131455</a></p>
+<p>Ríos-Lira, A. J. et al. (2021). Alias Structures and Sequential
+Experimentation for Mixed-Level Designs. Mathematics, 9(23), 3053. <a href="https://doi.org/10.3390/math9233053" class="uri">https://doi.org/10.3390/math9233053</a></p>
+<p>Coster, D. C. (1993). Trend-Free Run Orders of Mixed-Level Fractional
+Factorial Designs. Annals of Statistics, 21(4), 2072–2086. <a href="https://doi.org/10.1214/aos/1176349410" class="uri">https://doi.org/10.1214/aos/1176349410</a></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+18e0e795b1347eb4699a92b6481a28c7 *DESCRIPTION
+4585ac507a5072eca5aee39755975e33 *NAMESPACE
+4aaaf504d6ca97c5411068773aafe8ef *R/MixFrac.R
+65c9bbd8b65f592cf622b7c7dfa6a3fe *README.md
+cb3b20077bebc5da31fc1b46c657c0ff *build/partial.rdb
+f5c314295bf1ccf8bf5779a92d381025 *build/vignette.rds
+011e6d478f714877de587ff90994bc6c *inst/doc/mixfrac-intro.R
+c2d885d603826fe9077539ad6d297c92 *inst/doc/mixfrac-intro.Rmd
+199d53540bb22b8c4b39688912407708 *inst/doc/mixfrac-intro.html
+0152b23e1b40596f670768c4d9484753 *man/generate_ff.Rd
+c2d885d603826fe9077539ad6d297c92 *vignettes/mixfrac-intro.Rmd
